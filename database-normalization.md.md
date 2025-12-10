@@ -45,6 +45,71 @@
 Было: Задача → Пользователь → Настройки уведомлений
 Стало: Задача → User_id → Пользователь (настройки в таблице Users)
 
-![Схема нормализации](https://via.placeholder.com/800x400.png?text=Нормализация+1NF+→+2NF+→+3NF)
+# 🗃️ Конечная схема нормализации (3NF) - Умный планировщик уборки
 
-**Рисунок 1:** Процесс нормализации от денормализованной формы до 3NF
+## 📊 Полная ER-диаграмма после нормализации
+
+```mermaid
+erDiagram
+    USER ||--o{ TASK : "создает"
+    USER ||--o{ PROJECT : "владеет"
+    PROJECT ||--o{ TASK : "содержит"
+    TASK ||--o{ TASK_HISTORY : "имеет историю"
+    TASK }o--o{ CATEGORY : "классифицируется через"
+    
+    USER {
+        integer user_id PK
+        string username UK
+        string email UK
+        datetime created_at
+        boolean notification_enabled
+        string theme
+    }
+    
+    TASK {
+        integer task_id PK
+        string title
+        text description
+        datetime due_date
+        string priority
+        string status
+        string task_type
+        string recurrence_interval
+        datetime reminder_time
+        integer estimated_duration
+        string location
+        datetime created_at
+        datetime completed_at
+        integer user_id FK
+        integer project_id FK
+    }
+    
+    CATEGORY {
+        integer category_id PK
+        string name UK
+        string icon
+        string color
+        datetime created_at
+    }
+    
+    PROJECT {
+        integer project_id PK
+        string name
+        text description
+        integer user_id FK
+        datetime created_at
+    }
+    
+    TASK_CATEGORY {
+        integer task_id PK,FK
+        integer category_id PK,FK
+        datetime assigned_at
+    }
+    
+    TASK_HISTORY {
+        integer history_id PK
+        integer task_id FK
+        datetime completed_at
+        integer duration
+        text notes
+    }
